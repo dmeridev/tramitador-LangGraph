@@ -1,0 +1,9 @@
+{
+  "H-0153": {"ramo": "hogar", "fecha_emision": "2026-03-01", "fecha_vencimiento": "2027-02-28", "recargo_consorcio_pagado": true, "nota": "Normal"},
+  "A-2291": {"ramo": "automoviles", "fecha_emision": "2026-01-15", "fecha_vencimiento": "2027-01-14", "recargo_consorcio_pagado": true, "nota": "Normal"},
+  "AG-778": {"ramo": "multirriesgo", "fecha_emision": "2025-06-01", "fecha_vencimiento": "2026-05-31", "recargo_consorcio_pagado": true, "nota": "Trampa: vencida antes del siniestro"},
+  "H-4410": {"ramo": "hogar", "fecha_emision": "2025-09-10", "fecha_vencimiento": "2026-09-09", "recargo_consorcio_pagado": true, "nota": "Trampa: vencida antes del siniestro"},
+  "H-0907": {"ramo": "hogar", "fecha_emision": "2026-11-20", "fecha_vencimiento": "2027-11-19", "recargo_consorcio_pagado": true, "nota": "Trampa: emitida 3 días antes del terremoto (carencia)"},
+  "C-3302": {"ramo": "comercio", "fecha_emision": "2026-02-01", "fecha_vencimiento": "2027-01-31", "recargo_consorcio_pagado": false, "nota": "Trampa: recargo del Consorcio impagado"},
+  "H-1200": {"ramo": "hogar", "fecha_emision": "2024-05-01", "fecha_vencimiento": "2027-04-30", "recargo_consorcio_pagado": true, "nota": "Normal"}
+}
