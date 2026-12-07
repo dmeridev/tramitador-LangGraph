@@ -1,0 +1,3 @@
+# Para Streamlit Community Cloud. Editables porque los dos proyectos leen datos de su carpeta.
+-e ./vendor/consorcio-RAG
+-e .

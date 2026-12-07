@@ -5,6 +5,8 @@ Ejecutar:  uv run python pasos/paso6_que_falta.py
 
 from datetime import date
 
+from pydantic import ValidationError
+
 from tramitador.ficha import BienDanado, FichaSiniestro, datos_faltantes, incoherencias
 
 # Tres fichas escritas a mano, como si las hubiera devuelto el modelo.
@@ -35,5 +37,5 @@ for nombre, ficha in [("completa", completa), ("incompleta", incompleta), ("rara
 print()
 try:
     FichaSiniestro(**completa.model_dump(), cubierto=True)
-except Exception as error:
+except ValidationError as error:
     print("Rechazada:", str(error).splitlines()[0], "→", str(error).splitlines()[1])

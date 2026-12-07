@@ -50,7 +50,8 @@ for ultimo in ["pedir_datos", "pedir_numero", "valorar"]:
     constructor.add_edge(ultimo, END)
 grafo = constructor.compile()
 
-casos = {c["id"]: c for c in map(json.loads, Path("data/declaraciones.jsonl").open())}
+lineas = Path("data/declaraciones.jsonl").read_text().splitlines()
+casos = {c["id"]: c for c in map(json.loads, lineas)}
 for id_caso in ["D01", "D02", "D06", "D08"]:
     caso = casos[id_caso]
     recepcion = date.fromisoformat(caso["fecha_recepcion"])

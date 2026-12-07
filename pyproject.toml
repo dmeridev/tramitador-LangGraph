@@ -30,7 +30,7 @@ dev = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["llm: llama a un LLM real (necesita clave y gasta cuota)"]
+markers = ["modelo: usa el modelo de embeddings (más lento, sin LLM)"]
 
 [tool.ruff]
 line-length = 100

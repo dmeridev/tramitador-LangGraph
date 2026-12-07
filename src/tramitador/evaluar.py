@@ -145,7 +145,10 @@ def main() -> None:
         with ruta.open("a") as f:
             f.write(json.dumps(resultado, ensure_ascii=False) + "\n")
         marca = "✅" if resultado["decision"] == resultado["esperado"] else "❌"
-        print(f"{caso['id']} {marca} {resultado['decision']} ({resultado['tokens']} tokens)", flush=True)
+        print(
+            f"{caso['id']} {marca} {resultado['decision']} ({resultado['tokens']} tokens)",
+            flush=True,
+        )
     imprimir(a.sistema, leer(ruta))
 
 
