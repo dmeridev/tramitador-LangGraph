@@ -1,0 +1,36 @@
+[project]
+name = "tramitador"
+version = "0.1.0"
+description = "Tramitador de siniestros de riesgos extraordinarios con LangChain y LangGraph"
+readme = "README.md"
+authors = [
+    { name = "David Mérida", email = "meridev98@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=1.5.2",
+    "langchain-groq>=1.2.1",
+    "langgraph>=1.2.24",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "rag-consorcio",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+markers = ["llm: llama a un LLM real (necesita clave y gasta cuota)"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.uv.sources]
+rag-consorcio = { path = "../consorcio-RAG", editable = true }
