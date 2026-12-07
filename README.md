@@ -7,6 +7,8 @@ Tramitador de siniestros de **riesgos extraordinarios** construido con **LangCha
 evento con la normativa del Consorcio de Compensación de Seguros y **espera a que una persona
 decida** antes de redactar la respuesta.
 
+**▶ [Prueba la demo](https://tramitador-langgraph.streamlit.app/)** (si lleva tiempo sin visitas, tarda un minuto en despertar).
+
 Es un proyecto personal de aprendizaje, hermano de
 [consorcio-RAG](https://github.com/dmeridev/consorcio-RAG), cuya búsqueda reutiliza. No tiene
 relación con el Consorcio. Las pólizas y los correos son **inventados**; la normativa es pública.
@@ -93,8 +95,9 @@ La primera búsqueda en la normativa descarga el modelo de embeddings y crea el 
 ## CI
 
 En cada subida, GitHub Actions comprueba el estilo, los tests y la búsqueda real en la normativa. Si
-todo pasa en `main`, actualiza la rama `deploy`, preparada para publicar la demo. El CI no llama al
-LLM: la evaluación se lanza a mano.
+todo pasa en `main`, actualiza la rama `deploy`, de la que se publica la demo. Esa rama lleva dentro los
+archivos de consorcio-RAG, porque Streamlit Community Cloud no descarga los submódulos. El CI no llama
+al LLM: la evaluación se lanza a mano.
 
 ## Límites conocidos
 
