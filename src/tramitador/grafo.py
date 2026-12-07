@@ -78,7 +78,8 @@ def crear_servicios() -> Servicios:
     return Servicios(
         extractor=crear_extractor(pequeno),
         valorador=crear_valorador(grande),
-        redactor=crear_redactor(pequeno),
+        # Con el razonamiento normal, a veces agotaba los tokens pensando y no escribía nada.
+        redactor=crear_redactor(crear_modelo(reasoning_effort="low")),
     )
 
 

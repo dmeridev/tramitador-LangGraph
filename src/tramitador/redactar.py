@@ -22,8 +22,9 @@ PROMPT = ChatPromptTemplate.from_messages(
                 "Redactas la explicación de una carta a un asegurado. La decisión ya está tomada "
                 "y va escrita antes: no la repitas, no la cambies ni la matices. Explica el motivo "
                 "en dos o tres frases, en lenguaje claro, respetuoso y de usted. Usa solo los "
-                "motivos que se te dan. No prometas importes, plazos ni indemnizaciones, no cites "
-                "artículos y no pongas saludo ni despedida."
+                "motivos que se te dan. No prometas importes, plazos ni indemnizaciones y no pongas "
+                "saludo ni despedida. No escribas números de artículo ni de fragmento: si un "
+                "motivo dice 'según el fragmento 1', escribe 'según la normativa'."
             ),
         ),
         ("human", "Decisión: {decision}\n\nMotivos:\n{motivos}"),
@@ -39,6 +40,9 @@ def crear_redactor(modelo: BaseChatModel) -> Runnable:
 def redactar(decision: str, motivos: list[str], citas: list[str], redactor: Runnable) -> str:
     frase = DECISIONES[decision]
     explicacion = redactor.invoke({"decision": frase, "motivos": "\n".join(motivos)}).strip()
+    if not explicacion:
+        # El nodo falla y LangGraph lo reintenta: mejor eso que una carta sin motivo.
+        raise ValueError("El modelo no ha escrito la explicación.")
     partes = ["Estimado/a asegurado/a:", frase, explicacion]
     if citas:
         partes.append("Normativa consultada: " + "; ".join(citas) + ".")
