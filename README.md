@@ -1,4 +1,4 @@
-# tramitador-siniestros
+# tramitador-LangGraph
 
 Tramitador de siniestros de **riesgos extraordinarios** construido con **LangChain** y
 **LangGraph**. Parte del correo del asegurado, extrae los datos, comprueba la póliza y valora
@@ -46,8 +46,8 @@ Los dos repositorios tienen que estar en la misma carpeta:
 
 ```bash
 git clone https://github.com/dmeridev/consorcio-RAG.git
-git clone https://github.com/dmeridev/tramitador-siniestros.git
-cd tramitador-siniestros
+git clone https://github.com/dmeridev/tramitador-LangGraph.git
+cd tramitador-LangGraph
 uv sync
 cp .env.example .env   # y rellena GROQ_API_KEY
 uv run pytest
@@ -60,5 +60,5 @@ Si en macOS aparece `No module named 'tramitador'` y la carpeta está sincroniza
 crea el entorno fuera de ella y enlázalo:
 
 ```bash
-mkdir -p ~/.venvs && mv .venv ~/.venvs/tramitador-siniestros && ln -s ~/.venvs/tramitador-siniestros .venv && chflags -R nohidden ~/.venvs/tramitador-siniestros
+mkdir -p ~/.venvs && mv .venv ~/.venvs/tramitador-LangGraph && ln -s ~/.venvs/tramitador-LangGraph .venv && chflags -R nohidden ~/.venvs/tramitador-LangGraph
 ```
