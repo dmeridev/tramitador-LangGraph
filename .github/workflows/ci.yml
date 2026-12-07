@@ -1,5 +1,5 @@
 # En cada cambio se comprueban el estilo, el código y la búsqueda en la normativa. Si todo pasa en
-# `main`, se copia a la rama `deploy`, que es la que debe usar la demo.
+# `main`, se actualiza la rama `deploy`, que es la que usa la demo.
 #
 # Aquí no se llama a ningún LLM: gastaría cuota y el resultado podría variar entre ejecuciones.
 # La evaluación con el modelo real se lanza a mano: `python -m tramitador.evaluar`.
@@ -59,4 +59,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - run: git push --force origin HEAD:refs/heads/deploy
+          submodules: true
+      - run: bash .github/preparar_deploy.sh
+      - run: git push origin "$(cat "$RUNNER_TEMP/commit")":refs/heads/deploy
