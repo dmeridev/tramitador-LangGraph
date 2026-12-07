@@ -1,0 +1,3 @@
+[submodule "vendor/consorcio-RAG"]
+	path = vendor/consorcio-RAG
+	url = https://github.com/dmeridev/consorcio-RAG.git

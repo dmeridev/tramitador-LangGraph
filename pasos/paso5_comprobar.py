@@ -21,8 +21,14 @@ class Ficha(BaseModel):
     numero_poliza: str | None = Field(description="Número de póliza. null si no lo indica.")
     fecha_siniestro: date | None = Field(description="Día del siniestro. null si no se sabe.")
     causa: Literal[
-        "inundacion", "danos_por_agua", "lluvia", "viento", "granizo", "terremoto",
-        "disturbios", "otra",
+        "inundacion",
+        "danos_por_agua",
+        "lluvia",
+        "viento",
+        "granizo",
+        "terremoto",
+        "disturbios",
+        "otra",
     ] = Field(
         description=(
             "inundacion: agua que llega desde fuera (riadas, desbordamientos, DANA). "
@@ -36,8 +42,10 @@ plantilla = ChatPromptTemplate.from_messages(
     [
         (
             "system",
-            "Eres un tramitador de siniestros. Rellena la ficha con los datos de la "
-            "declaración. No inventes nada. La declaración se recibió el {fecha_recepcion}.",
+            (
+                "Eres un tramitador de siniestros. Rellena la ficha con los datos de la "
+                "declaración. No inventes nada. La declaración se recibió el {fecha_recepcion}."
+            ),
         ),
         ("human", "{correo}"),
     ]

@@ -19,7 +19,11 @@ extractor = crear_extractor(crear_modelo())  # la cadena de la fase 1: plantilla
 
 # El art. 8.1 del Reglamento solo aplica la carencia a los fenómenos de la naturaleza.
 NATURALEZA = {
-    "inundacion", "viento", "terremoto", "erupcion_volcanica", "embate_de_mar",
+    "inundacion",
+    "viento",
+    "terremoto",
+    "erupcion_volcanica",
+    "embate_de_mar",
     "caida_de_meteorito",
 }
 

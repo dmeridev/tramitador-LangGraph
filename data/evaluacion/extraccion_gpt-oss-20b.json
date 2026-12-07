@@ -1,0 +1,196 @@
+{
+  "acierto_por_campo": {
+    "numero_poliza": 1.0,
+    "fecha_siniestro": 1.0,
+    "lugar": 1.0,
+    "causa": 1.0,
+    "tipos_bien": 1.0,
+    "hay_heridos": 1.0,
+    "importe_estimado_eur": 1.0
+  },
+  "acierto_global": 1.0,
+  "casos_perfectos": "8/8",
+  "detalle": [
+    {
+      "id": "D01",
+      "fallos": [],
+      "ficha": {
+        "numero_poliza": "H-0153",
+        "fecha_siniestro": "2026-11-03",
+        "lugar": "Orihuela (Alicante)",
+        "causa": "inundacion",
+        "descripcion_hechos": "El 3 de noviembre, el río Segura se desbordó y dejó casi un metro de agua en la planta baja de la casa del asegurado en Orihuela. El agua inundó la vivienda, dañando la caldera, el sofá, la nevera y las puertas.",
+        "bienes_danados": [
+          {
+            "tipo": "edificio",
+            "descripcion": "caldera"
+          },
+          {
+            "tipo": "contenido",
+            "descripcion": "sofá"
+          },
+          {
+            "tipo": "contenido",
+            "descripcion": "nevera"
+          },
+          {
+            "tipo": "edificio",
+            "descripcion": "puertas"
+          }
+        ],
+        "hay_heridos": false,
+        "importe_estimado_eur": 12000.0
+      }
+    },
+    {
+      "id": "D02",
+      "fallos": [],
+      "ficha": {
+        "numero_poliza": "A-2291",
+        "fecha_siniestro": "2026-11-19",
+        "lugar": "Tarifa, calle Mayor",
+        "causa": "viento",
+        "descripcion_hechos": "Un árbol cayó sobre el coche aparcado en la calle Mayor de Tarifa durante la noche, provocando daños al vehículo.",
+        "bienes_danados": [
+          {
+            "tipo": "vehiculo",
+            "descripcion": "coche"
+          }
+        ],
+        "hay_heridos": null,
+        "importe_estimado_eur": null
+      }
+    },
+    {
+      "id": "D03",
+      "fallos": [],
+      "ficha": {
+        "numero_poliza": null,
+        "fecha_siniestro": null,
+        "lugar": "Paiporta",
+        "causa": "inundacion",
+        "descripcion_hechos": "El DANA provocó que el sótano del local en Paiporta se llenara de agua, provocando la pérdida de todas las existencias de la tienda.",
+        "bienes_danados": [
+          {
+            "tipo": "contenido",
+            "descripcion": "existencias de la tienda"
+          }
+        ],
+        "hay_heridos": null,
+        "importe_estimado_eur": null
+      }
+    },
+    {
+      "id": "D04",
+      "fallos": [],
+      "ficha": {
+        "numero_poliza": "AG-778",
+        "fecha_siniestro": "2026-11-15",
+        "lugar": "El Ejido",
+        "causa": "granizo",
+        "descripcion_hechos": "El granizo del domingo 15 destrozó la cubierta del invernadero y la cosecha de tomates.",
+        "bienes_danados": [
+          {
+            "tipo": "edificio",
+            "descripcion": "cubierta del invernadero"
+          },
+          {
+            "tipo": "contenido",
+            "descripcion": "cosecha de tomates"
+          }
+        ],
+        "hay_heridos": null,
+        "importe_estimado_eur": null
+      }
+    },
+    {
+      "id": "D05",
+      "fallos": [],
+      "ficha": {
+        "numero_poliza": "H-4410",
+        "fecha_siniestro": "2026-11-10",
+        "lugar": "Granada, calle Sol 4, 2.º B",
+        "causa": "danos_por_agua",
+        "descripcion_hechos": "La tubería de la lavadora se rompió, causando una inundación en la cocina. El agua se filtró al piso de abajo.",
+        "bienes_danados": [
+          {
+            "tipo": "edificio",
+            "descripcion": "cocina"
+          },
+          {
+            "tipo": "edificio",
+            "descripcion": "piso de abajo"
+          }
+        ],
+        "hay_heridos": null,
+        "importe_estimado_eur": null
+      }
+    },
+    {
+      "id": "D06",
+      "fallos": [],
+      "ficha": {
+        "numero_poliza": "H-0907",
+        "fecha_siniestro": "2026-11-23",
+        "lugar": "Lorca",
+        "causa": "terremoto",
+        "descripcion_hechos": "Tras el terremoto del 23 de noviembre de 2026, se produjeron grietas en varias paredes de la vivienda en Lorca y se cayó parte del falso techo del salón. La hija del asegurado sufrió un corte leve con cristales.",
+        "bienes_danados": [
+          {
+            "tipo": "edificio",
+            "descripcion": "grietas en varias paredes"
+          },
+          {
+            "tipo": "edificio",
+            "descripcion": "parte del falso techo del salón"
+          }
+        ],
+        "hay_heridos": true,
+        "importe_estimado_eur": null
+      }
+    },
+    {
+      "id": "D07",
+      "fallos": [],
+      "ficha": {
+        "numero_poliza": "C-3302",
+        "fecha_siniestro": "2026-11-21",
+        "lugar": "Bilbao",
+        "causa": "disturbios",
+        "descripcion_hechos": "Durante los disturbios tras el partido del sábado 21, se rompió el escaparate de la tienda de telefonía en Bilbao. Se llevaron varios móviles.",
+        "bienes_danados": [
+          {
+            "tipo": "edificio",
+            "descripcion": "escaparate"
+          },
+          {
+            "tipo": "contenido",
+            "descripcion": "varios móviles"
+          }
+        ],
+        "hay_heridos": null,
+        "importe_estimado_eur": 3500.0
+      }
+    },
+    {
+      "id": "D08",
+      "fallos": [],
+      "ficha": {
+        "numero_poliza": "H-1200",
+        "fecha_siniestro": "2026-11-26",
+        "lugar": "Santiago de Compostela",
+        "causa": "lluvia",
+        "descripcion_hechos": "Durante la tormenta del jueves, agua entró por el tejado y manchó el techo del dormitorio. El siniestro se produjo en Santiago de Compostela.",
+        "bienes_danados": [
+          {
+            "tipo": "edificio",
+            "descripcion": "techo del dormitorio"
+          }
+        ],
+        "hay_heridos": null,
+        "importe_estimado_eur": null
+      }
+    }
+  ],
+  "modelo": "openai/gpt-oss-20b"
+}

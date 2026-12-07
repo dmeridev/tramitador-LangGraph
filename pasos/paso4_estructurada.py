@@ -18,13 +18,11 @@ load_dotenv()
 class Ficha(BaseModel):
     numero_poliza: str | None = Field(description="Número de póliza. null si no lo indica.")
     fecha_siniestro: date | None = Field(description="Día del siniestro. null si no se sabe.")
-    causa: Literal["inundacion", "danos_por_agua", "lluvia", "viento", "terremoto", "otra"] = (
-        Field(
-            description=(
-                "inundacion: agua que llega desde fuera (riadas, desbordamientos, DANA). "
-                "danos_por_agua: escape de una tubería o un electrodoméstico, aunque el "
-                "asegurado diga 'inundado'. lluvia: agua de lluvia que entra por el tejado."
-            )
+    causa: Literal["inundacion", "danos_por_agua", "lluvia", "viento", "terremoto", "otra"] = Field(
+        description=(
+            "inundacion: agua que llega desde fuera (riadas, desbordamientos, DANA). "
+            "danos_por_agua: escape de una tubería o un electrodoméstico, aunque el "
+            "asegurado diga 'inundado'. lluvia: agua de lluvia que entra por el tejado."
         )
     )
 
@@ -34,8 +32,10 @@ plantilla = ChatPromptTemplate.from_messages(
     [
         (
             "system",
-            "Eres un tramitador de siniestros. Rellena la ficha con los datos de la "
-            "declaración. No inventes nada. La declaración se recibió el {fecha_recepcion}.",
+            (
+                "Eres un tramitador de siniestros. Rellena la ficha con los datos de la "
+                "declaración. No inventes nada. La declaración se recibió el {fecha_recepcion}."
+            ),
         ),
         ("human", "{correo}"),
     ]
@@ -49,12 +49,22 @@ cadena = plantilla | modelo_con_esquema
 
 correos = [
     ("20-11-2026", "Ayer, con el vendaval, se cayó un árbol encima de mi coche. Póliza A-2291."),
-    ("11-11-2026", "Se rompió la tubería de la lavadora y se ha inundado la cocina. Póliza H-4410."),
+    (
+        "11-11-2026",
+        "Se rompió la tubería de la lavadora y se ha inundado la cocina. Póliza H-4410.",
+    ),
     ("02-11-2026", "Con la DANA se me ha llenado de agua el sótano del local de Paiporta."),
 ]
 
 for fecha, texto in correos:
     ficha = cadena.invoke({"correo": texto, "fecha_recepcion": fecha})
     print(type(ficha).__name__, "→", ficha)
-    print("   póliza:", ficha.numero_poliza, "| fecha:", ficha.fecha_siniestro, "| causa:", ficha.causa)
+    print(
+        "   póliza:",
+        ficha.numero_poliza,
+        "| fecha:",
+        ficha.fecha_siniestro,
+        "| causa:",
+        ficha.causa,
+    )
     print()

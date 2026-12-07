@@ -20,4 +20,4 @@ def crear_modelo(modelo: str = MODELO_PEQUENO, proveedor: str = "groq") -> BaseC
     # temperature=0: para extraer datos queremos la respuesta más probable, no creatividad.
     # max_retries: LangChain reintenta solo los errores temporales (límite de peticiones,
     # caídas), algo que en consorcio-RAG había que programar.
-    return init_chat_model(modelo, model_provider=proveedor, temperature=0, max_retries=3)
+    return init_chat_model(modelo, model_provider=proveedor, temperature=0, max_retries=8)

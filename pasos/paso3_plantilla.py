@@ -16,9 +16,11 @@ plantilla = ChatPromptTemplate.from_messages(
     [
         (
             "system",
-            "Eres un tramitador de siniestros. Resume la declaración del asegurado en tres "
-            "viñetas: qué pasó, cuándo y dónde. Usa solo lo que dice el texto. "
-            "La declaración se recibió el {fecha_recepcion}: úsala para las fechas relativas.",
+            (
+                "Eres un tramitador de siniestros. Resume la declaración del asegurado en tres "
+                "viñetas: qué pasó, cuándo y dónde. Usa solo lo que dice el texto. "
+                "La declaración se recibió el {fecha_recepcion}: úsala para las fechas relativas."
+            ),
         ),
         ("human", "{correo}"),
     ]

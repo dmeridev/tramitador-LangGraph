@@ -12,9 +12,7 @@ from tramitador.herramientas import buscar_poliza, comprobar_carencia
 load_dotenv()
 
 # max_retries: si Groq nos frena por ir muy rápido, LangChain espera y reintenta.
-modelo = init_chat_model(
-    "openai/gpt-oss-20b", model_provider="groq", temperature=0, max_retries=6
-)
+modelo = init_chat_model("openai/gpt-oss-20b", model_provider="groq", temperature=0, max_retries=6)
 agente = create_agent(
     modelo,
     tools=[buscar_poliza, comprobar_carencia],
@@ -36,8 +34,10 @@ casos = [
         "NO CUBIERTO: en carencia (emitida 3 días antes)",
     ),
     (
-        "El 21 de noviembre de 2026, en un tumulto popular, rompieron el escaparate de una "
-        "tienda. Póliza C-3302.",
+        (
+            "El 21 de noviembre de 2026, en un tumulto popular, rompieron el escaparate de una "
+            "tienda. Póliza C-3302."
+        ),
         "NO CUBIERTO: recargo impagado (y la carencia no se aplica a tumultos)",
     ),
 ]

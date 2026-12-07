@@ -21,10 +21,22 @@ PREGUNTAS = {
     "danos_por_agua": AGUA,
     "lluvia": AGUA,
     "embate_de_mar": AGUA,
-    "viento": "¿Qué se entiende por tempestad ciclónica atípica y qué velocidad de viento exige?",
     "terremoto": "¿Qué se entiende por terremoto como riesgo extraordinario?",
     "atentado": TUMULTO,
     "disturbios": TUMULTO,
+}
+
+
+# El viento no lo valora el LLM. La norma exige rachas de más de 120 km/h (u otras mediciones) y
+# eso lo contrasta AEMET: con el correo del asegurado no se puede decidir nunca.
+VIENTO = {
+    "clasificacion": "dudoso",
+    "motivo": (
+        "El viento solo es extraordinario si las rachas superaron los 120 km/h o se cumple otra "
+        "definición de tempestad ciclónica atípica. Hay que consultar los datos de AEMET para ese "
+        "lugar y esa fecha."
+    ),
+    "citas": ["Reglamento del seguro de riesgos extraordinarios, art. 2"],
 }
 
 
@@ -72,6 +84,9 @@ def crear_valorador(modelo: BaseChatModel) -> Runnable:
 
 
 def valorar_evento(causa: str, hechos: str, valorador: Runnable) -> dict:
+    if causa == "viento":
+        return VIENTO
+
     fragmentos = buscar_normativa(PREGUNTAS.get(causa, GENERAL))
     # "FRAGMENTO 1" y no "[1]": con "[1]" el modelo lo confundía con el artículo 1 de la norma.
     normativa = "\n\n".join(

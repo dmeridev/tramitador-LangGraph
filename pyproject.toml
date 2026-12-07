@@ -11,9 +11,11 @@ dependencies = [
     "langchain>=1.5.2",
     "langchain-groq>=1.2.1",
     "langgraph>=1.2.24",
+    "langgraph-checkpoint-sqlite>=3.1.3",
     "pydantic>=2.14.4",
     "python-dotenv>=1.2.4",
     "rag-consorcio",
+    "streamlit>=1.68.0",
 ]
 
 [build-system]
@@ -27,10 +29,12 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
+testpaths = ["tests"]
 markers = ["llm: llama a un LLM real (necesita clave y gasta cuota)"]
 
 [tool.ruff]
 line-length = 100
+extend-exclude = ["vendor"]
 
 [tool.uv.sources]
-rag-consorcio = { path = "../consorcio-RAG", editable = true }
+rag-consorcio = { path = "vendor/consorcio-RAG", editable = true }

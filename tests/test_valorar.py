@@ -26,3 +26,12 @@ def test_traduce_los_numeros_a_citas_sin_repetir():
 @pytest.mark.parametrize("fragmentos", [[], [0], [9]])
 def test_sin_cita_valida_es_dudoso(fragmentos):
     assert valorar_evento("terremoto", "x", responde(fragmentos))["clasificacion"] == "dudoso"
+
+
+def test_el_viento_siempre_se_revisa_sin_llamar_al_llm():
+    def no_llamar(_):
+        raise AssertionError("el viento no debe llegar al LLM")
+
+    r = valorar_evento("viento", "Rachas de 200 km/h", RunnableLambda(no_llamar))
+    assert r["clasificacion"] == "dudoso"
+    assert "AEMET" in r["motivo"]

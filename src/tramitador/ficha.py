@@ -81,7 +81,12 @@ class FichaSiniestro(BaseModel):
         )
     )
     descripcion_hechos: str = Field(
-        description="Resumen neutro de lo ocurrido en una o dos frases, en tercera persona."
+        description=(
+            "Resumen neutro de lo ocurrido en dos o tres frases, en tercera persona. Conserva "
+            "siempre cómo se produjo el daño tal como lo cuenta: de dónde venía el agua y por dónde "
+            "entró (un río o barranco desbordado, la lluvia por el tejado, una tubería…), qué lo "
+            "golpeó o quién lo causó."
+        )
     )
     bienes_danados: list[BienDanado] = Field(
         description="Bienes dañados que menciona. Lista vacía si no menciona ninguno."
